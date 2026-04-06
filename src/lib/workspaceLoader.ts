@@ -5,10 +5,16 @@ function workspacePath(path: string): string {
   return `${import.meta.env.BASE_URL}workspaces/${path}`;
 }
 
+/** Adds a cache-busting query so Pages/CDN and browser revalidate workspace files. */
+function freshUrl(url: string): string {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}v=${Date.now()}`;
+}
+
 /** Returns the list of available workspace IDs from public/workspaces/index.json. */
 export async function listWorkspaces(): Promise<string[]> {
   try {
-    const res = await fetch(workspacePath('index.json'));
+    const res = await fetch(freshUrl(workspacePath('index.json')), { cache: 'no-store' });
     if (!res.ok) return ['demo'];
     const data = (await res.json()) as { workspaces: string[] };
     return Array.isArray(data.workspaces) && data.workspaces.length > 0
@@ -22,7 +28,7 @@ export async function listWorkspaces(): Promise<string[]> {
 /** Loads a workspace manifest and all referenced .mmd files. */
 export async function loadWorkspace(workspaceId: string): Promise<WorkspaceData> {
   const manifestUrl = workspacePath(`${workspaceId}/manifest.json`);
-  const res = await fetch(manifestUrl);
+  const res = await fetch(freshUrl(manifestUrl), { cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`Workspace "${workspaceId}" not found (${res.status}).`);
   }
@@ -35,7 +41,7 @@ export async function loadWorkspace(workspaceId: string): Promise<WorkspaceData>
       }
       try {
         const mmdUrl = workspacePath(`${workspaceId}/${cfg.file}`);
-        const mmdRes = await fetch(mmdUrl);
+        const mmdRes = await fetch(freshUrl(mmdUrl), { cache: 'no-store' });
         if (!mmdRes.ok) throw new Error(`${mmdRes.status}`);
         const definition = await mmdRes.text();
         return { ...cfg, definition };

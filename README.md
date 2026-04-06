@@ -31,6 +31,14 @@ The in-app **How it works** guide (the **?** button in the header) walks through
 - Built-in diagram types (`mermaid`, `svg-aws-overview`, etc.)
 - Saving edits made in the browser back to the repo
 
+## Contributing ideas and PRs
+
+- Request a new diagram type: [open issue](https://github.com/taryntny/architects-trove/issues/new?title=Diagram%20type%20request%3A%20&body=What%20diagram%20type%20would%20you%20like%3F%0A%0AUse%20case%3A%0A%0AExample%20diagram%20or%20reference%3A%0A)
+- Request a feature: [open issue](https://github.com/taryntny/architects-trove/issues/new?title=Feature%20request%3A%20&body=What%20should%20change%3F%0A%0AWhy%20this%20helps%3A%0A%0AAcceptance%20criteria%3A%0A)
+- Have a fix ready? [Open a pull request](https://github.com/taryntny/architects-trove/compare)
+
+Small, focused PRs are easiest to review. If your idea is larger, opening an issue first helps align on scope.
+
 ## Build and deploy
 
 ```bash
