@@ -1,0 +1,12 @@
+{
+  "name": "Product",
+  "diagrams": [
+    {
+      "id": "product-loop",
+      "title": "Product Learning Loop",
+      "caption": "From ideas to experiments to shipped wins and fresh insights.",
+      "type": "mermaid",
+      "file": "product-loop.mmd"
+    }
+  ]
+}

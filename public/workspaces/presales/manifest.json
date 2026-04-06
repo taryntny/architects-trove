@@ -1,0 +1,12 @@
+{
+  "name": "Presales",
+  "diagrams": [
+    {
+      "id": "presales-quest",
+      "title": "Presales Quest Map",
+      "caption": "A fun customer journey from first call to signed deal.",
+      "type": "mermaid",
+      "file": "presales-quest.mmd"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+flowchart TD
+  A["Write code"] --> B["Run tests"]
+  B --> C{"All green?"}
+  C -- "No" --> D["Fix bugs"]
+  D --> B
+  C -- "Yes" --> E["Open PR"]
+  E --> F["Review + merge"]
+  F --> G["Deploy"]
+  G --> H["Observe metrics"]
+  H --> A

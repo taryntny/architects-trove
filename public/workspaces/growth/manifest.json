@@ -1,0 +1,12 @@
+{
+  "name": "Growth",
+  "diagrams": [
+    {
+      "id": "growth-flywheel",
+      "title": "Growth Flywheel",
+      "caption": "A playful loop from content to referrals and back to discovery.",
+      "type": "mermaid",
+      "file": "growth-flywheel.mmd"
+    }
+  ]
+}
