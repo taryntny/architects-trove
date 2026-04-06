@@ -1,0 +1,11 @@
+flowchart TD
+  A["Discovery call"] --> B{"Pain confirmed?"}
+  B -- "Not yet" --> C["Ask better questions"]
+  C --> A
+  B -- "Yes" --> D["Live demo magic"]
+  D --> E["POC sprint"]
+  E --> F{"Business case clear?"}
+  F -- "Almost" --> G["ROI one-pager"]
+  G --> F
+  F -- "Yes" --> H["Proposal sent"]
+  H --> I["Deal won"]

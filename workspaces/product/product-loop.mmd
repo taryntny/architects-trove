@@ -1,0 +1,10 @@
+flowchart LR
+  A["User feedback inbox"] --> B["Find recurring pain"]
+  B --> C["Shape hypothesis"]
+  C --> D["Tiny experiment"]
+  D --> E{"Signal positive?"}
+  E -- "Nope" --> F["Learn + iterate"]
+  F --> C
+  E -- "Yep" --> G["Build feature"]
+  G --> H["Release notes party"]
+  H --> A

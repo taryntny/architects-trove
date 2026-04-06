@@ -1,0 +1,12 @@
+{
+  "name": "Dev",
+  "diagrams": [
+    {
+      "id": "dev-happy-path",
+      "title": "Dev Happy Path",
+      "caption": "A cheerful dev loop from code to deploy to monitoring.",
+      "type": "mermaid",
+      "file": "dev-happy-path.mmd"
+    }
+  ]
+}
