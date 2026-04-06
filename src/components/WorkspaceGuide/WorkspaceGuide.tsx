@@ -39,14 +39,14 @@ export function WorkspaceGuide({ onClose }: Props) {
   return (
     /* Backdrop */
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/40 backdrop-blur-sm"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       {/* Panel */}
-      <div className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl max-h-[92vh] sm:max-h-[90vh] flex flex-col bg-white rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden">
         {/* Header — ocean gradient to match app header */}
         <div
-          className="flex items-start justify-between px-6 py-5 border-b border-slate-200 shrink-0"
+          className="flex items-start justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 shrink-0"
           style={{ background: "linear-gradient(135deg, #0b1929 0%, #0e2644 55%, #091e38 100%)" }}
         >
           <div className="flex items-start gap-3">
@@ -77,7 +77,7 @@ export function WorkspaceGuide({ onClose }: Props) {
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6">
 
           <Section title="What is Architects Trove?">
             <p>
@@ -199,7 +199,7 @@ export function WorkspaceGuide({ onClose }: Props) {
 
           {/* Built-in diagram types */}
           <Section title="Diagram types you can use">
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
                 { type: "mermaid",          label: "Mermaid",            desc: "Any Mermaid syntax — flowchart, sequence, ER, etc. Editable live." },
                 { type: "svg-aws-overview", label: "AWS (straight)",     desc: "AWS icon map with straight connectors. Drag nodes, edit labels." },
@@ -238,7 +238,7 @@ export function WorkspaceGuide({ onClose }: Props) {
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 border-t border-slate-200 bg-slate-50 px-6 py-3 flex justify-end">
+        <div className="shrink-0 border-t border-slate-200 bg-slate-50 px-4 sm:px-6 py-3 flex justify-end">
           <button
             onClick={onClose}
             className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 transition-colors"
