@@ -1,0 +1,29 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+flowchart TD
+   Client["User uploads audio<br/>any format, up to 2 GB"] -->|Presigned URL upload| S3Upload[Amazon S3]
+
+   S3Upload -->|ObjectCreated| EnqueueLambda[Lambda enqueue handler]
+   EnqueueLambda -->|Push job| Queue["Job Queue FIFO (SQS)"]
+
+   Queue -->|Task| E2E["Whisper E2E ASR<br/>EC2 GPU raw transcription"]
+   Queue -->|Parallel task| Hybrid["Fargate Hybrid ASR<br/>high-verbatim Cantonese path"]
+
+   E2E -->|Save transcript| Raw[Raw transcript in S3]
+   Hybrid -->|Save transcript| Verbatim[Verbatim transcript in S3]
+
+   E2E -->|Post-ASR trigger| Diarization["Lambda speaker diarization<br/>15+ speakers, fine-tunable"]
+   Hybrid -->|Post-ASR trigger| Diarization
+
+   Raw --> Txn["Transcription processing engine<br/>merge Whisper + Hybrid + diarization"]
+   Verbatim --> Txn
+   Diarization -->|Speaker separation| Txn
+
+   Jargon["Jargon library<br/>per user / department"] --> Txn
+   Txn -->|PII Data Masking workflow| PIIMask[Specialized PII masking LLM step]
+   PIIMask --> Refined[Refined transcript + structured notes]
+
+   Refined --> AppTranscript["App: interactive transcript<br/>clickable timestamps"]
+   Refined --> AppMinutes["App: minutes & action items"]
+   Refined --> AppAssistant["App: AI meeting assistant"]
+   Refined --> AppExport["App: export .txt / .docx<br/>team workspace sharing"]
+   Refined --> AppStatus["App: real-time job status"]

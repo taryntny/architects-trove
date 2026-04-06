@@ -1,0 +1,59 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+flowchart LR
+
+    subgraph 渠道["申訴輸入渠道"]
+        direction TB
+        N1["網絡 / 線上數據"]
+        N2["服務熱線（語音）"]
+        N3["服務聊天機器人"]
+        N4["內部渠道"]
+        AG1["人工智能爬取代理"]
+        AG2["人工智能轉錄代理"]
+        AG3["人工智能整合代理"]
+        N1 --> AG1
+        N2 --> AG2
+        N3 --> AG3
+        N4 --> AG3
+    end
+
+    CDI(("整合多渠道申訴資料"))
+    AC(("人工智能分析按問題性質、嚴重程度\n進行智能分類 （包含歷史申訴理解、情感分析等）"))
+
+    AG1 & AG2 & AG3 --> CDI
+    CDI --> AC
+
+    subgraph 洞察層["領導層洞察（統一實時視野）"]
+        IG(("問題總結與警示 "))
+        DASH(("個案跟進並迅速應對\n關鍵指標看板清楚顯示整體情況"))
+        IG --> DASH
+    end
+
+    subgraph 查詢層["大語言模型即時查詢"]
+        LLAG["人工智能大語言模型代理\n即時查詢數據走向"]
+    end
+
+    subgraph 執行層["個案執行與分流"]
+        RE{"個案解決及升級\n按預設工作流程\n判斷下一步行動"}
+        DIST(("分發至\n相關部門處理"))
+        ACT["採取行動"]
+        RE --> DIST --> ACT
+    end
+
+    AC -->|"生成洞察"| IG
+    AC -->|"關鍵指標看板"| DASH
+    AC -->|"觸發個案處理"| RE
+    DASH --> LLAG
+
+    classDef source fill:#FED7AA,stroke:#EA580C,stroke-width:2px,color:#1f2937;
+    classDef agent fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#1f2937;
+    classDef main fill:#CCFBF1,stroke:#0D9488,stroke-width:2px,color:#1f2937;
+    classDef insight fill:#BAE6FD,stroke:#0284C7,stroke-width:2px,color:#1f2937;
+    classDef decision fill:#FDE68A,stroke:#D97706,stroke-width:2px,color:#1f2937;
+    classDef action fill:#D1FAE5,stroke:#059669,stroke-width:2px,color:#1f2937;
+
+    class N1,N2,N3,N4 source;
+    class AG1,AG2,AG3,LLAG agent;
+    class CDI,AC main;
+    class IG,DASH,DIST insight;
+    class RE decision;
+    class ACT action;

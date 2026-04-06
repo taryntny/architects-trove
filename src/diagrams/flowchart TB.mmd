@@ -1,0 +1,83 @@
+flowchart TB
+
+User[Client / Web Browser]
+
+    subgraph "AWS Cloud Environment"
+        subgraph "Edge & Security"
+            Cognito[Amazon Cognito\nAuth]
+            CF[Amazon CloudFront\nStatic Assets]
+            ALB[Application Load Balancer\nAPI / Web Traffic]
+            AppSync[AWS AppSync\nWebSockets / Real-time]
+        end
+
+        subgraph "Compute VPC"
+            NextJS[AWS Fargate\nNext.js Fullstack App]
+            LambdaDir[AWS Lambda\nSpeaker Diarization]
+            HybridASR[AWS Fargate Task\nHybrid ASR Worker]
+            Whisper[Amazon EC2 g4dn\nWhisper E2E ASR]
+        end
+
+        subgraph "Queues & Events"
+            SQS[Amazon SQS FIFO\nAudio Processing Queue]
+            SNS[Amazon SNS\nEmail Notifications]
+            LambdaTrig[AWS Lambda\nEvent Router]
+        end
+
+        subgraph "Storage & Databases"
+            S3[Amazon S3\nAudio & Transcripts]
+            DDB[(Amazon DynamoDB\nMetadata & Chat)]
+            ECR[Amazon ECR\nDocker Images]
+        end
+    end
+
+    subgraph "External AI Services"
+        GeminiPro((Google Gemini Pro\nStrong LLM))
+        GeminiFlash((Google Gemini Flash\nFast LLM))
+    end
+
+    %% Edge Connections
+    User --|Login| Cognito
+    User --|HTTPS| CF
+    User --|HTTPS REST/UI| ALB
+    User --|WSS Live Chat| AppSync
+
+    %% Compute Connections
+    ALB <--> NextJS
+    NextJS <--> AppSync
+    NextJS --|Generates Presigned URL| S3
+
+    %% Storage & Queues
+    User --|Direct Audio Upload| S3
+    S3 --|ObjectCreated Event| LambdaTrig
+    LambdaTrig --|Push Task| SQS
+
+    %% Workers
+    SQS --|Pull Task| Whisper
+    SQS --|Pull Task| HybridASR
+    Whisper --|Read Audio / Write Text| S3
+    HybridASR --|Read Audio / Write Text| S3
+
+    %% Post ASR processing
+    Whisper --|Trigger| LambdaDir
+    HybridASR --|Trigger| LambdaDir
+    LambdaDir --|Write Speakers| DDB
+
+    %% Backend logic
+    NextJS --|Read/Write State| DDB
+    NextJS --|API Call: Refinement/Minutes| GeminiPro
+    NextJS --|API Call: Q&A Chat| GeminiFlash
+    NextJS --|Publish Minutes| SNS
+
+    %% Styling
+    classDef aws fill:#FF9900,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef storage fill:#3F8624,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef edge fill:#8C4FFF,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef db fill:#336699,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef ext fill:#1DA1F2,stroke:#232F3E,stroke-width:2px,color:white;
+
+    class Cognito,CF,AppSync edge;
+    class ALB,NextJS,LambdaDir,HybridASR,Whisper,LambdaTrig aws;
+    class S3,ECR storage;
+    class DDB db;
+    class SQS,SNS aws;
+    class GeminiPro,GeminiFlash ext;

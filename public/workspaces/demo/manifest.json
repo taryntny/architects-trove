@@ -1,0 +1,50 @@
+{
+  "name": "Demo Workspace",
+  "diagrams": [
+    {
+      "id": "aws-overview",
+      "title": "AWS Architecture — Straight",
+      "caption": "High-level system architecture using straight connectors. Drag nodes to rearrange; edit labels inline. AgentCore orchestrates Claude and Gemini via Bedrock API.",
+      "type": "svg-aws-overview"
+    },
+    {
+      "id": "aws-bezier",
+      "title": "AWS Architecture — Curved",
+      "caption": "Same architecture with Bezier curve routing for clearer feedback loops and arc-over connections.",
+      "type": "svg-aws-bezier"
+    },
+    {
+      "id": "aws-infra-mermaid",
+      "title": "Infrastructure (Mermaid)",
+      "caption": "AWS cloud environment boundaries, services, and data paths rendered from Mermaid source. Edit live or export.",
+      "type": "mermaid",
+      "file": "aws-infra.mmd"
+    },
+    {
+      "id": "data-flow",
+      "title": "Data & Application Flow",
+      "caption": "Audio upload → ASR → diarization → processing engine → app features pipeline.",
+      "type": "mermaid",
+      "file": "data-flow.mmd"
+    },
+    {
+      "id": "complaint",
+      "title": "申訴管理系統架構圖",
+      "caption": "AI 統一視野：把零散申訴變成可即時觀察的服務質素全貌。拖曳節點重新排列，懸停可複製節點。",
+      "type": "svg-complaint"
+    },
+    {
+      "id": "complaint-mermaid",
+      "title": "申訴管理系統 (Mermaid)",
+      "caption": "申訴管理系統 Mermaid 流程圖版本，可直接編輯原始碼。",
+      "type": "mermaid",
+      "file": "complaint.mmd"
+    },
+    {
+      "id": "gcp-overview",
+      "title": "GCP Architecture",
+      "caption": "Google Cloud Platform equivalent architecture — Cloud Run, Vertex AI, Pub/Sub, Cloud Storage, and Cloud SQL with straight connectors.",
+      "type": "svg-gcp"
+    }
+  ]
+}

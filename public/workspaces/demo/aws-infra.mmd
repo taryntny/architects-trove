@@ -1,0 +1,81 @@
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+flowchart TB
+
+    WebClient["Client / User"]
+
+    subgraph awsCloud["AWS Cloud Environment"]
+        subgraph edgeSec["Edge and security"]
+            Cognito["Amazon Cognito\nSSO + MFA • VTC ADFS / Azure AD"]
+            Sec["Security & governance\nKMS • CloudTrail • IAM"]
+            ALB["ALB / CloudFront\nHTTPS entry"]
+        end
+
+        Fargate["Frontend / Backend\nAWS Fargate"]
+        AgentCore["Amazon Bedrock\nAgentCore"]
+        Claude["Claude 3.5 Sonnet / Haiku\nvia Bedrock API"]
+        Gemini["Google Gemini API\n3.1 Pro / Flash\nvia Bedrock API"]
+
+        subgraph asrPipeline["Transcription pipeline"]
+            Whisper["Whisper E2E ASR\nEC2 GPU"]
+            HybridASR["Hybrid ASR API\nFargate"]
+            LambdaDir["Speaker diarization\nLambda • trainable"]
+            TxnEng["Transcription processing engine\nmerge ASR + diarization"]
+        end
+
+        subgraph queuesStorage["Queues and storage"]
+            S3["Amazon S3\naudio & artifacts"]
+            SQS["Amazon SQS FIFO\ntask queue"]
+            RDS[(Amazon RDS\nrelational state & metadata)]
+        end
+    end
+
+    WebClient -->|Login| Cognito
+    WebClient -->|HTTPS| ALB
+    WebClient -->|Direct upload| S3
+    WebClient -->|App traffic| Fargate
+
+    ALB --> Fargate
+    Fargate -->|Presigned URLs| S3
+    Fargate <-->|App state| RDS
+    Fargate -->|Orchestration / LLM| AgentCore
+
+    AgentCore -->|Invoke| Claude
+    AgentCore -->|Invoke| Gemini
+    AgentCore <-->|Read / write| RDS
+    Claude -->|Artifacts| S3
+
+    S3 -->|Enqueue| SQS
+    SQS -->|Task| Whisper
+    SQS -->|Task| HybridASR
+    Whisper -->|Raw transcript| S3
+    HybridASR -->|Verbatim| S3
+    Whisper -->|Trigger| LambdaDir
+    HybridASR -->|Trigger| LambdaDir
+
+    S3 -->|Artifacts + ASR outputs| TxnEng
+    RDS -->|Job metadata| TxnEng
+    LambdaDir -->|Diarization + speakers| TxnEng
+
+    TxnEng -->|Persist job / speakers| RDS
+    TxnEng -->|Unified job state / metadata| Gemini
+    TxnEng -->|UI refresh • results loop| AgentCore
+
+    classDef securityStyle fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#1f2937;
+    classDef llmStyle fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px,color:#1f2937;
+    classDef asrStyle fill:#D1FAE5,stroke:#059669,stroke-width:2px,color:#1f2937;
+    classDef txnStyle fill:#E0F2FE,stroke:#0284C7,stroke-width:2px,color:#1f2937;
+    classDef aws fill:#FF9900,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef storage fill:#3F8624,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef edge fill:#8C4FFF,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef db fill:#336699,stroke:#232F3E,stroke-width:2px,color:white;
+    classDef ext fill:#1DA1F2,stroke:#232F3E,stroke-width:2px,color:white;
+
+    class Cognito,Sec securityStyle;
+    class AgentCore,Claude,Gemini llmStyle;
+    class Whisper,HybridASR,LambdaDir asrStyle;
+    class TxnEng txnStyle;
+    class ALB edge;
+    class Fargate aws;
+    class S3 storage;
+    class RDS db;
+    class SQS aws;
